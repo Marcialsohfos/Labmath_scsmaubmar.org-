@@ -1,0 +1,151 @@
+{
+  "activites": [
+    {
+      "id": "id_1775247516040",
+      "titre": "Élaboration de Appview_PresentationPremplus",
+      "categorie": "Projet de recherche",
+      "description": "Application de génération intelligente de présentations PowerPoint.",
+      "contenu": "Application de génération intelligente des présentations PowerPoint, développée et hébergée sur Hugging Face Spaces.",
+      "image_url": "",
+      "date_creation": "2026-04-03T20:18:36.040Z",
+      "est_publie": true,
+      "auteur": "Admin",
+      "tags": [
+        "IA",
+        "PowerPoint"
+      ],
+      "liens": [
+        {
+          "label": "Ouvrir l'application",
+          "url": "https://huggingface.co/spaces/sohfossted/Generator_presentationV2.3Prem"
+        }
+      ],
+      "galerie": []
+    }
+  ],
+  "realisations": [
+    {
+      "id": "demo_carte",
+      "titre": "Carte interactive des densités de population",
+      "categorie": "Géospatial",
+      "statut": "Terminé",
+      "avancement": 100,
+      "description": "Visualisation dynamique des disparités de population sur un territoire, avec cercles proportionnels pour l'analyse territoriale et l'aide à la décision.",
+      "contenu": "Cette carte interactive permet de visualiser les densités de population à différentes échelles. Elle aide à identifier les zones à forte concentration et à analyser les disparités territoriales pour l'aide à la décision en matière d'aménagement.",
+      "realise": "Collecte et nettoyage des données de population.\nModélisation des densités et génération de la carte.\nExport en HTML interactif et mise en ligne.",
+      "methodologie": "Données OpenStreetMap et WorldPop, modélisation avec Python/Folium, export HTML interactif.",
+      "technologies": [
+        "Python",
+        "Folium",
+        "Leaflet",
+        "OpenStreetMap"
+      ],
+      "image_url": "",
+      "date_creation": "2026-01-15T09:00:00.000Z",
+      "est_publie": true,
+      "demo_url": "https://unrivaled-vacherin-1f33bb.netlify.app/",
+      "github_url": "",
+      "liens": [],
+      "galerie": []
+    },
+    {
+      "id": "demo_sir",
+      "titre": "Simulateur épidémique SIR (interactif)",
+      "categorie": "Modélisation",
+      "statut": "Terminé",
+      "avancement": 100,
+      "description": "Simulation interactive d'une épidémie avec le modèle SIR (Sains, Infectés, Guéris) et curseurs en temps réel.",
+      "contenu": "Ce simulateur utilise le modèle compartimental SIR pour modéliser la propagation d'une épidémie. On ajuste les paramètres de transmission et de guérison en temps réel et on observe l'évolution des courbes.",
+      "realise": "Implémentation du modèle d'équations différentielles.\nInterface avec curseurs et graphiques Chart.js.",
+      "methodologie": "Modèle compartimental d'équations différentielles, simulation JavaScript, visualisation Chart.js.",
+      "technologies": [
+        "JavaScript",
+        "Chart.js",
+        "HTML/CSS",
+        "Modèle SIR"
+      ],
+      "image_url": "",
+      "date_creation": "2026-02-20T09:00:00.000Z",
+      "est_publie": true,
+      "demo_url": "https://eclectic-speculoos-6d755e.netlify.app/",
+      "github_url": "",
+      "liens": [],
+      "galerie": []
+    }
+  ],
+  "annonces": [],
+  "offres": [],
+  "formations": [
+    {
+      "id": "id_1775248129534",
+      "titre": "Datascientist",
+      "categorie": "Data science",
+      "statut": "Planifiée",
+      "description": "Introduction à la data science.",
+      "contenu": "",
+      "programme": "Jeter les bases de la data science.",
+      "duree": "2 semaines",
+      "image_url": "",
+      "date_creation": "2026-04-03T20:28:49.534Z",
+      "est_publie": true,
+      "liens": [],
+      "galerie": []
+    },
+    {
+      "id": "demo_form_ds",
+      "titre": "Data Science avancée avec Python",
+      "categorie": "Data science",
+      "statut": "En cours",
+      "description": "Maîtrisez les techniques avancées de data science.",
+      "contenu": "",
+      "programme": "",
+      "duree": "3 mois",
+      "formateur": "Dr. Jean Mbarga",
+      "image_url": "",
+      "date_creation": "2026-03-01T09:00:00.000Z",
+      "est_publie": true,
+      "liens": [],
+      "galerie": []
+    },
+    {
+      "id": "demo_form_ia",
+      "titre": "Mathématiques pour l'intelligence artificielle",
+      "categorie": "Intelligence artificielle",
+      "statut": "Terminée",
+      "description": "Les fondements mathématiques de l'IA.",
+      "contenu": "",
+      "programme": "",
+      "duree": "2 mois",
+      "formateur": "Pr. Marie Ngoa",
+      "image_url": "",
+      "date_creation": "2026-02-01T09:00:00.000Z",
+      "est_publie": true,
+      "liens": [],
+      "galerie": []
+    }
+  ],
+  "partenaires": [
+    {
+      "id": "demo_part_uy1",
+      "titre": "Université de Yaoundé I",
+      "categorie": "Académique",
+      "description": "Partenaire académique historique.",
+      "contenu": "",
+      "image_url": "",
+      "date_creation": "2026-01-10T09:00:00.000Z",
+      "est_publie": true,
+      "liens": []
+    },
+    {
+      "id": "demo_part_cie",
+      "titre": "CIE-SCSM Group",
+      "categorie": "Industriel",
+      "description": "Partenaire industriel exclusif.",
+      "contenu": "",
+      "image_url": "",
+      "date_creation": "2026-01-11T09:00:00.000Z",
+      "est_publie": true,
+      "liens": []
+    }
+  ]
+}
