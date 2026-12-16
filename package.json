@@ -1,8 +1,11 @@
 {
-  "name": "labmath-admin",
-  "version": "1.0.0",
-  "description": "Site Lab_Math avec fonctions Netlify",
+  "name": "labmath",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Site Lab_Math : front statique + API Vercel (Upstash Redis, Vercel Blob)",
+  "engines": { "node": ">=18" },
   "dependencies": {
-    "nodemailer": "^6.9.7"
+    "@upstash/redis": "^1.34.0",
+    "@vercel/blob": "^2.0.0"
   }
 }

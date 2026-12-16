@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - Lab_Math</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .login-container {
             max-width: 500px;
-            margin: 100px auto;
+            margin: 80px auto; width: calc(100% - 2rem);
             padding: 2rem;
             background: rgba(5, 8, 15, 0.95);
             border: 1px solid rgba(0, 255, 255, 0.2);
@@ -50,14 +51,15 @@
         <form id="loginForm">
             <div class="form-group">
                 <label for="username">Identifiant</label>
-                <input type="text" class="form-control" id="username" placeholder="admin" required>
+                <input type="text" class="form-control" id="username" placeholder="admin" autocomplete="username" required>
             </div>
             
             <div class="form-group">
                 <label for="password">Mot de passe</label>
-                <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                <input type="password" class="form-control" id="password" placeholder="••••••••" autocomplete="current-password" required>
             </div>
             
+            <p id="loginError" role="alert" style="color:#ff6b9a;min-height:1.4em;margin-bottom:.8rem;font-size:.95rem"></p>
             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
                 <i class="fas fa-sign-in-alt"></i>
                 Se connecter
@@ -66,19 +68,18 @@
     </div>
 
     <script>
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
+        fetch('/api/session').then(r => { if (r.ok) location.replace('admin.html'); }).catch(() => {});
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            
-            // Authentification simple (à changer en production)
-            if (username === 'admin' && password === 'labmath2024') {
-                localStorage.setItem('labmath_admin', 'true');
-                window.location.href = 'admin.html';
-            } else {
-                alert('Identifiants incorrects');
-            }
+            const btn = this.querySelector('button'), err = document.getElementById('loginError');
+            btn.disabled = true; err.textContent = '';
+            try {
+                const r = await fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: document.getElementById('username').value, password: document.getElementById('password').value }) });
+                const j = await r.json().catch(() => ({}));
+                if (r.ok) location.href = 'admin.html'; else err.textContent = j.error || 'Connexion impossible.';
+            } catch { err.textContent = 'Serveur injoignable.'; }
+            btn.disabled = false;
         });
     </script>
 </body>

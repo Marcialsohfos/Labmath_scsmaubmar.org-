@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
     <style>
         /* Additional styles for language switcher */
         .lang-switch {
@@ -79,7 +80,7 @@
         }
     </style>
 </head>
-<body>
+<body data-home>
     <!-- Particules et formules en arrière-plan -->
     <div id="math-particles"></div>
     <div class="floating-formulas">
@@ -116,6 +117,7 @@
                 <li><a href="annonces.html" class="nav-link" data-key="nav-announcements">Annonces</a></li>
                 <li><a href="offres.html" class="nav-link" data-key="nav-offers">Offres</a></li>
                 <li><a href="contact.html" class="nav-link" data-key="nav-contact">Contact</a></li>
+                <li><a href="membership.html" class="nav-link">Adhérer</a></li>
                 <li><a href="login.html" class="nav-link" data-key="nav-admin"><i class="fas fa-lock"></i> Admin</a></li>
                 <li>
                     <button class="lang-switch" id="langSwitch">
@@ -150,15 +152,15 @@
             
             <div class="stats-container">
                 <div class="stat-item">
-                    <span class="stat-number" data-target="0">0</span>
+                    <span class="stat-number" data-stat="realisations">0</span>
                     <span class="stat-label" data-key="stat-projects">Projets réalisés</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number" data-target="0">0</span>
+                    <span class="stat-number" data-stat="formations">0</span>
                     <span class="stat-label" data-key="stat-trainings">Formations</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number" data-target="0">0</span>
+                    <span class="stat-number" data-stat="partenaires">0</span>
                     <span class="stat-label" data-key="stat-partners">Partenaires</span>
                 </div>
             </div>
@@ -309,6 +311,20 @@
         </div>
     </section>
 
+    <!-- Section Annonces -->
+    <section id="annonces" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span>Dernières</span> <span class="gradient-text">Annonces</span></h2>
+                <p class="section-subtitle">Les informations importantes du laboratoire</p>
+            </div>
+            <div id="annonces-home-container" class="math-grid"></div>
+            <div class="text-center" style="margin-top: 2rem;">
+                <a href="annonces.html" class="btn btn-outline">Voir toutes les annonces <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
     <!-- Section Projets -->
     <section id="projets" class="section" style="background: var(--darker-bg);">
         <div class="container">
@@ -430,238 +446,8 @@
         </div>
     </footer>
 
-    <script src="config.js"></script>
+    <script src="app.js"></script>
     <script>
-        // ===== DONNÉES DÉMOS =====
-        const DEMOS = {
-            carteInteractive: {
-                id: 'demo_carte',
-                titre: '📍 Carte interactive des densités de population',
-                description: 'Visualisation dynamique des disparités de population sur un territoire. Carte avec cercles proportionnels pour l\'analyse territoriale.',
-                description_complete: 'Cette carte interactive permet de visualiser les densités de population à différentes échelles. Les données proviennent de sources officielles et sont mises à jour annuellement.',
-                categorie: 'Géospatial',
-                methodologie: 'Données OpenStreetMap & WorldPop, modélisation avec Python/Folium.',
-                technologies: ['Python', 'Folium', 'Leaflet', 'OpenStreetMap'],
-                demo_url: '#',
-                github_url: '#',
-                date_creation: '2024-01-15',
-                statut: 'Terminé',
-                est_publie: true,
-                est_demo: true
-            },
-            simulateurSIR: {
-                id: 'demo_sir',
-                titre: '🦠 Simulateur épidémique SIR',
-                description: 'Simulation interactive d\'une épidémie avec le modèle SIR (Sains, Infectés, Guéris).',
-                description_complete: 'Ce simulateur utilise le modèle compartimental SIR pour modéliser la propagation d\'une épidémie. L\'utilisateur peut ajuster les paramètres en temps réel.',
-                categorie: 'Modélisation',
-                methodologie: 'Modèle compartimental d\'équations différentielles, simulation JavaScript.',
-                technologies: ['JavaScript', 'Chart.js', 'HTML/CSS', 'Modèle SIR'],
-                demo_url: '#',
-                github_url: '#',
-                date_creation: '2024-02-20',
-                statut: 'Terminé',
-                est_publie: true,
-                est_demo: true
-            }
-        };
-
-        const demoFormations = [
-            {
-                id: 1,
-                titre: "Data Science Avancée avec Python",
-                description: "Maîtrisez les techniques avancées de data science",
-                duree: "3 mois",
-                statut: "en-cours",
-                formateur: "Dr. Jean Mbarga"
-            },
-            {
-                id: 2,
-                titre: "Mathématiques pour l'Intelligence Artificielle",
-                description: "Les fondements mathématiques de l'IA",
-                duree: "2 mois",
-                statut: "termine",
-                formateur: "Pr. Marie Ngoa"
-            }
-        ];
-
-        const demoPartenaires = [
-            {
-                id: 1,
-                nom: "Université de Yaoundé I",
-                type: "academique",
-                description: "Partenaire académique historique",
-                logo_icon: "fa-university"
-            },
-            {
-                id: 2,
-                nom: "CIE-SCSM Group",
-                type: "industriel",
-                description: "Partenaire industriel exclusif",
-                logo_icon: "fa-building"
-            }
-        ];
-
-        // ===== FONCTIONS =====
-        function animateNumber(element, target) {
-            if (!element) return;
-            let current = 0;
-            const duration = 1000;
-            const increment = target / (duration / 16);
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= target) {
-                    element.textContent = target;
-                    clearInterval(timer);
-                } else {
-                    element.textContent = Math.floor(current);
-                }
-            }, 16);
-        }
-
-        async function loadAllData() {
-            try {
-                const response = await fetch('data.json?t=' + Date.now());
-                if (response.ok) {
-                    const data = await response.json();
-                    localStorage.setItem('labmath_data', JSON.stringify(data));
-                    return data;
-                }
-            } catch (error) {}
-            
-            const localData = localStorage.getItem('labmath_data');
-            if (localData) return JSON.parse(localData);
-            
-            return { activites: [], realisations: [], formations: [], partenaires: [] };
-        }
-
-        async function updateStatCounters() {
-            const data = await loadAllData();
-            const realisationsExistantes = data.realisations || [];
-            const tousProjets = [...realisationsExistantes, DEMOS.carteInteractive, DEMOS.simulateurSIR];
-            const projetsCount = tousProjets.filter(p => p.est_publie === true).length;
-            const formationsCount = (data.formations || []).length + demoFormations.length;
-            const partenairesCount = (data.partenaires || []).length + demoPartenaires.length;
-            
-            const statNumbers = document.querySelectorAll('.stat-number');
-            if (statNumbers.length >= 3) {
-                animateNumber(statNumbers[0], projetsCount);
-                animateNumber(statNumbers[1], formationsCount);
-                animateNumber(statNumbers[2], partenairesCount);
-            }
-        }
-
-        async function renderActivites() {
-            const container = document.getElementById('activites-container');
-            if (!container) return;
-            const data = await loadAllData();
-            const activites = data.activites || [];
-            const publiees = activites.filter(a => String(a.est_publie) === "true");
-
-            if (publiees.length === 0) {
-                container.innerHTML = '<p style="text-align:center; grid-column: 1/-1; opacity:0.6;">Aucune activité publiée.</p>';
-                return;
-            }
-
-            container.innerHTML = publiees.slice(0, 3).map(act => `
-                <div class="math-card">
-                    <div style="font-size: 1.5rem; color: var(--primary);">∫</div>
-                    <h3>${act.titre}</h3>
-                    <p>${act.description?.substring(0, 120) || ''}${act.description?.length > 120 ? '...' : ''}</p>
-                    <div style="margin-top:1rem; font-size:0.8rem; opacity:0.7;">
-                        <i class="fas fa-calendar"></i> ${formatDate(act.date_creation)}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        async function renderRealisations() {
-            const container = document.getElementById('realisations-container');
-            if (!container) return;
-            const data = await loadAllData();
-            const realisationsExistantes = data.realisations || [];
-            const toutesLesRealisations = [...realisationsExistantes, DEMOS.carteInteractive, DEMOS.simulateurSIR];
-            const publiees = toutesLesRealisations.filter(r => r.est_publie === true);
-
-            if (publiees.length === 0) {
-                container.innerHTML = '<p style="text-align:center; grid-column: 1/-1; opacity:0.6;">Aucun projet publié.</p>';
-                return;
-            }
-
-            container.innerHTML = publiees.slice(0, 3).map(projet => `
-                <div class="math-card glow-card">
-                    <div class="realisation-header">
-                        <span class="realisation-categorie">${projet.categorie || 'Projet'}</span>
-                        <span class="realisation-date">${formatDate(projet.date_creation)}</span>
-                        ${projet.est_demo ? '<span class="demo-badge">🎯 Démo</span>' : ''}
-                    </div>
-                    <h3>${projet.titre}</h3>
-                    <p>${projet.description?.substring(0, 100) || ''}${projet.description?.length > 100 ? '...' : ''}</p>
-                    ${projet.technologies ? `
-                        <div class="realisation-techs">
-                            ${projet.technologies.slice(0, 3).map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('');
-        }
-
-        async function renderHomeFormations() {
-            const container = document.getElementById('formations-home-container');
-            if (!container) return;
-            const data = await loadAllData();
-            const formations = [...(data.formations || []), ...demoFormations];
-            
-            if (formations.length === 0) {
-                container.innerHTML = '<p style="text-align:center; grid-column: 1/-1; opacity:0.6;">Aucune formation disponible.</p>';
-                return;
-            }
-
-            container.innerHTML = formations.slice(0, 3).map(formation => `
-                <div class="math-card">
-                    <div style="font-size: 1.5rem; color: var(--primary);">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>${formation.titre}</h3>
-                    <p>${formation.description?.substring(0, 100) || ''}${formation.description?.length > 100 ? '...' : ''}</p>
-                    <div style="margin-top:1rem; font-size:0.8rem; opacity:0.7;">
-                        <i class="fas fa-clock"></i> ${formation.duree || 'Durée non spécifiée'}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        async function renderHomePartenaires() {
-            const container = document.getElementById('partenaires-home-container');
-            if (!container) return;
-            const data = await loadAllData();
-            const partenaires = [...(data.partenaires || []), ...demoPartenaires];
-            
-            if (partenaires.length === 0) {
-                container.innerHTML = '<p style="text-align:center; grid-column: 1/-1; opacity:0.6;">Aucun partenaire enregistré.</p>';
-                return;
-            }
-
-            container.innerHTML = partenaires.slice(0, 3).map(partenaire => `
-                <div class="math-card" style="text-align: center;">
-                    <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">
-                        <i class="fas ${partenaire.logo_icon || 'fa-handshake'}"></i>
-                    </div>
-                    <h3>${partenaire.nom}</h3>
-                    <p>${partenaire.description}</p>
-                    <div style="margin-top:1rem;">
-                        <span class="tech-tag">${partenaire.type === 'academique' ? 'Académique' : partenaire.type === 'industriel' ? 'Industriel' : 'Institutionnel'}</span>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function formatDate(dateString) {
-            if (!dateString) return 'Récemment';
-            const date = new Date(dateString);
-            return date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-        }
-
         // ===== TRADUCTIONS =====
         const translations = {
             fr: {
@@ -839,23 +625,9 @@
 
         // ===== INITIALISATION =====
         document.addEventListener('DOMContentLoaded', async () => {
-            await updateStatCounters();
-            await renderActivites();
-            await renderRealisations();
-            await renderHomeFormations();
-            await renderHomePartenaires();
             initLanguage();
 
-            // Navigation responsive
-            const navToggle = document.getElementById('navToggle');
-            const navMenu = document.querySelector('.nav-menu');
-            if (navToggle && navMenu) {
-                navToggle.addEventListener('click', () => {
-                    navMenu.classList.toggle('active');
-                });
-            }
-
-            // Langue
+                        // Langue
             const langSwitchBtn = document.getElementById('langSwitch');
             if (langSwitchBtn) {
                 langSwitchBtn.addEventListener('click', toggleLanguage);

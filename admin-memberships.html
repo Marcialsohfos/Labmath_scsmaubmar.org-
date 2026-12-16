@@ -265,12 +265,14 @@
     </div>
     
     <script>
+        const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         let members = [];
         
         // Charger les données
         async function loadMembers() {
             try {
-                const response = await fetch('api/get_memberships.php');
+                const response = await fetch('/api/memberships', { credentials: 'same-origin' });
+                if (response.status === 401) { location.href = 'login.html'; return; }
                 members = await response.json();
                 updateTable();
                 updateStats();
@@ -291,22 +293,22 @@
             filteredMembers.forEach(member => {
                 const row = document.createElement('tr');
                 row.innerHTML = `
-                    <td>${member.id}</td>
-                    <td>${member.prenom} ${member.nom}</td>
-                    <td>${member.email}</td>
-                    <td>${member.telephone}</td>
-                    <td>${member.domaine}</td>
+                    <td>${esc(member.id)}</td>
+                    <td>${esc(member.prenom)} ${esc(member.nom)}</td>
+                    <td>${esc(member.email)}</td>
+                    <td>${esc(member.telephone)}</td>
+                    <td>${esc(member.domaine)}</td>
                     <td>${new Date(member.date_soumission).toLocaleDateString()}</td>
-                    <td><span class="status-badge status-${member.statut}">${member.statut}</span></td>
+                    <td><span class="status-badge status-${esc(member.statut)}">${esc(member.statut)}</span></td>
                     <td>
-                        <button class="action-btn btn-view" onclick="viewMember('${member.id}')">
+                        <button class="action-btn btn-view" onclick="viewMember('${esc(member.id)}')">
                             <i class="fas fa-eye"></i>
                         </button>
                         ${member.statut === 'en_attente' ? `
-                            <button class="action-btn btn-accept" onclick="updateStatus('${member.id}', 'accepte')">
+                            <button class="action-btn btn-accept" onclick="updateStatus('${esc(member.id)}', 'accepte')">
                                 <i class="fas fa-check"></i>
                             </button>
-                            <button class="action-btn btn-reject" onclick="updateStatus('${member.id}', 'refuse')">
+                            <button class="action-btn btn-reject" onclick="updateStatus('${esc(member.id)}', 'refuse')">
                                 <i class="fas fa-times"></i>
                             </button>
                         ` : ''}
@@ -344,23 +346,23 @@
             
             content.innerHTML = `
                 <div style="color: white;">
-                    <p><strong>ID:</strong> ${member.id}</p>
-                    <p><strong>Nom:</strong> ${member.prenom} ${member.nom}</p>
-                    <p><strong>Email:</strong> ${member.email}</p>
-                    <p><strong>Téléphone:</strong> ${member.telephone}</p>
+                    <p><strong>ID:</strong> ${esc(member.id)}</p>
+                    <p><strong>Nom:</strong> ${esc(member.prenom)} ${esc(member.nom)}</p>
+                    <p><strong>Email:</strong> ${esc(member.email)}</p>
+                    <p><strong>Téléphone:</strong> ${esc(member.telephone)}</p>
                     <p><strong>Date naissance:</strong> ${member.dateNaissance || 'Non spécifié'}</p>
                     <p><strong>Nationalité:</strong> ${member.nationalite || 'Non spécifié'}</p>
                     <p><strong>Adresse:</strong> ${member.adresse || 'Non spécifié'}</p>
                     <p><strong>Ville/Pays:</strong> ${member.ville || ''} ${member.pays || ''}</p>
-                    <p><strong>Titre:</strong> ${member.titre}</p>
+                    <p><strong>Titre:</strong> ${esc(member.titre)}</p>
                     <p><strong>Institution:</strong> ${member.institution || 'Non spécifié'}</p>
-                    <p><strong>Domaine:</strong> ${member.domaine}</p>
-                    <p><strong>Motivation:</strong> ${member.motivation}</p>
+                    <p><strong>Domaine:</strong> ${esc(member.domaine)}</p>
+                    <p><strong>Motivation:</strong> ${esc(member.motivation)}</p>
                     <p><strong>Intérêts:</strong> ${member.interets || 'Non spécifié'}</p>
                     <p><strong>Liens:</strong> ${member.liens || 'Non spécifié'}</p>
                     <p><strong>Newsletter:</strong> ${member.newsletter ? 'Oui' : 'Non'}</p>
-                    <p><strong>Date soumission:</strong> ${member.date_soumission}</p>
-                    <p><strong>Statut:</strong> <span class="status-badge status-${member.statut}">${member.statut}</span></p>
+                    <p><strong>Date soumission:</strong> ${esc(member.date_soumission)}</p>
+                    <p><strong>Statut:</strong> <span class="status-badge status-${esc(member.statut)}">${esc(member.statut)}</span></p>
                 </div>
             `;
             
@@ -379,7 +381,7 @@
             }
             
             try {
-                const response = await fetch('api/update_status.php', {
+                const response = await fetch('/api/memberships', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

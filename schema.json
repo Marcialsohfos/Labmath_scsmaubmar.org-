@@ -1,0 +1,109 @@
+{
+  "activites": {
+    "label": "Activités", "singular": "activité", "icon": "fa-flask", "page": "activites.html",
+    "categories": ["Séminaire", "Publication", "Conférence", "Atelier", "Projet de recherche", "Autre"],
+    "fields": [
+      {"key": "titre", "label": "Titre", "type": "text", "required": true, "role": "title"},
+      {"key": "categorie", "label": "Catégorie", "type": "select", "options": ["Séminaire", "Publication", "Conférence", "Atelier", "Projet de recherche", "Autre"], "role": "badge"},
+      {"key": "description", "label": "Résumé (affiché sur les cartes)", "type": "textarea", "required": true, "role": "lead", "max": 400},
+      {"key": "contenu", "label": "Détails complets", "type": "textarea", "section": "Détails"},
+      {"key": "image_url", "label": "Image de couverture", "type": "image", "role": "image"},
+      {"key": "date_evenement", "label": "Date de l'activité", "type": "date", "fact": "Date", "icon": "fa-calendar"},
+      {"key": "lieu", "label": "Lieu", "type": "text", "fact": "Lieu", "icon": "fa-location-dot"},
+      {"key": "auteur", "label": "Auteur / intervenant", "type": "text", "fact": "Intervenant", "icon": "fa-user"},
+      {"key": "tags", "label": "Mots-clés (séparés par des virgules)", "type": "tags"},
+      {"key": "liens", "label": "Liens utiles", "type": "links"},
+      {"key": "galerie", "label": "Galerie d'images", "type": "gallery"}
+    ]
+  },
+  "realisations": {
+    "label": "Projets", "singular": "projet", "icon": "fa-diagram-project", "page": "projets.html",
+    "categories": ["Géospatial", "Intelligence artificielle", "Data science", "Modélisation", "Robotique", "Application web", "Autre"],
+    "fields": [
+      {"key": "titre", "label": "Titre du projet", "type": "text", "required": true, "role": "title"},
+      {"key": "categorie", "label": "Catégorie", "type": "select", "options": ["Géospatial", "Intelligence artificielle", "Data science", "Modélisation", "Robotique", "Application web", "Autre"], "role": "badge"},
+      {"key": "statut", "label": "Statut", "type": "select", "options": ["Planifié", "En cours", "Terminé"], "role": "status"},
+      {"key": "avancement", "label": "Avancement (%)", "type": "number", "min": 0, "max": 100, "role": "progress"},
+      {"key": "description", "label": "Résumé (affiché sur les cartes)", "type": "textarea", "required": true, "role": "lead", "max": 400},
+      {"key": "contenu", "label": "Présentation détaillée", "type": "textarea", "section": "Présentation"},
+      {"key": "realise", "label": "Ce qui a été réalisé", "type": "textarea", "section": "Ce qui a été réalisé"},
+      {"key": "methodologie", "label": "Méthodologie", "type": "textarea", "section": "Méthodologie"},
+      {"key": "technologies", "label": "Technologies (séparées par des virgules)", "type": "tags", "section": "Technologies"},
+      {"key": "image_url", "label": "Image de couverture", "type": "image", "role": "image"},
+      {"key": "equipe", "label": "Équipe", "type": "text", "fact": "Équipe", "icon": "fa-users"},
+      {"key": "date_debut", "label": "Date de début", "type": "date", "fact": "Début", "icon": "fa-calendar"},
+      {"key": "date_fin", "label": "Date de fin", "type": "date", "fact": "Fin", "icon": "fa-flag-checkered"},
+      {"key": "demo_url", "label": "Lien de la démo", "type": "url", "cta": "Voir la démo", "icon": "fa-external-link-alt"},
+      {"key": "github_url", "label": "Lien du code source", "type": "url", "cta": "Code source", "icon": "fa-brands fa-github"},
+      {"key": "liens", "label": "Autres liens", "type": "links"},
+      {"key": "galerie", "label": "Galerie d'images", "type": "gallery"}
+    ]
+  },
+  "annonces": {
+    "label": "Annonces", "singular": "annonce", "icon": "fa-bullhorn", "page": "annonces.html",
+    "categories": ["Information", "Événement", "Appel à candidatures", "Avis important"],
+    "fields": [
+      {"key": "titre", "label": "Titre", "type": "text", "required": true, "role": "title"},
+      {"key": "categorie", "label": "Catégorie", "type": "select", "options": ["Information", "Événement", "Appel à candidatures", "Avis important"], "role": "badge"},
+      {"key": "description", "label": "Résumé (affiché sur les cartes)", "type": "textarea", "required": true, "role": "lead", "max": 400},
+      {"key": "contenu", "label": "Texte complet de l'annonce", "type": "textarea", "section": "Détails"},
+      {"key": "image_url", "label": "Image de couverture", "type": "image", "role": "image"},
+      {"key": "date_expiration", "label": "Valable jusqu'au", "type": "date", "fact": "Valable jusqu'au", "icon": "fa-hourglass-end"},
+      {"key": "important", "label": "Mettre en avant (en tête de liste)", "type": "bool"},
+      {"key": "liens", "label": "Liens utiles", "type": "links"},
+      {"key": "galerie", "label": "Galerie d'images", "type": "gallery"}
+    ]
+  },
+  "offres": {
+    "label": "Offres", "singular": "offre", "icon": "fa-briefcase", "page": "offres.html",
+    "categories": ["Emploi", "Stage", "Bourse", "Collaboration"],
+    "fields": [
+      {"key": "titre", "label": "Intitulé de l'offre", "type": "text", "required": true, "role": "title"},
+      {"key": "categorie", "label": "Type d'offre", "type": "select", "options": ["Emploi", "Stage", "Bourse", "Collaboration"], "role": "badge"},
+      {"key": "description", "label": "Résumé (affiché sur les cartes)", "type": "textarea", "required": true, "role": "lead", "max": 400},
+      {"key": "contenu", "label": "Missions et profil recherché", "type": "textarea", "section": "Missions et profil"},
+      {"key": "image_url", "label": "Image", "type": "image", "role": "image"},
+      {"key": "lieu", "label": "Lieu", "type": "text", "fact": "Lieu", "icon": "fa-location-dot"},
+      {"key": "date_limite", "label": "Date limite de candidature", "type": "date", "fact": "Date limite", "icon": "fa-hourglass-end"},
+      {"key": "contact_email", "label": "E-mail de contact", "type": "email", "cta": "Nous écrire", "icon": "fa-envelope"},
+      {"key": "lien_postuler", "label": "Lien pour postuler", "type": "url", "cta": "Postuler", "icon": "fa-paper-plane"},
+      {"key": "liens", "label": "Autres liens", "type": "links"}
+    ]
+  },
+  "formations": {
+    "label": "Formations", "singular": "formation", "icon": "fa-graduation-cap", "page": "formations.html",
+    "categories": ["Data science", "Mathématiques", "Intelligence artificielle", "Programmation", "Autre"],
+    "fields": [
+      {"key": "titre", "label": "Titre de la formation", "type": "text", "required": true, "role": "title"},
+      {"key": "categorie", "label": "Domaine", "type": "select", "options": ["Data science", "Mathématiques", "Intelligence artificielle", "Programmation", "Autre"], "role": "badge"},
+      {"key": "statut", "label": "Statut", "type": "select", "options": ["Planifiée", "En cours", "Terminée"], "role": "status"},
+      {"key": "description", "label": "Résumé (affiché sur les cartes)", "type": "textarea", "required": true, "role": "lead", "max": 400},
+      {"key": "contenu", "label": "Présentation détaillée", "type": "textarea", "section": "Présentation"},
+      {"key": "programme", "label": "Programme", "type": "textarea", "section": "Programme"},
+      {"key": "image_url", "label": "Image de couverture", "type": "image", "role": "image"},
+      {"key": "duree", "label": "Durée", "type": "text", "fact": "Durée", "icon": "fa-clock"},
+      {"key": "date_debut", "label": "Date de début", "type": "date", "fact": "Début", "icon": "fa-calendar"},
+      {"key": "lieu", "label": "Lieu", "type": "text", "fact": "Lieu", "icon": "fa-location-dot"},
+      {"key": "formateur", "label": "Formateur", "type": "text", "fact": "Formateur", "icon": "fa-chalkboard-user"},
+      {"key": "prix", "label": "Tarif", "type": "text", "fact": "Tarif", "icon": "fa-tag"},
+      {"key": "lien_inscription", "label": "Lien d'inscription", "type": "url", "cta": "S'inscrire", "icon": "fa-pen-to-square"},
+      {"key": "liens", "label": "Autres liens", "type": "links"},
+      {"key": "galerie", "label": "Galerie d'images", "type": "gallery"}
+    ]
+  },
+  "partenaires": {
+    "label": "Partenaires", "singular": "partenaire", "icon": "fa-handshake", "page": "partenaires.html",
+    "categories": ["Académique", "Industriel", "Institutionnel", "Autre"],
+    "fields": [
+      {"key": "titre", "label": "Nom du partenaire", "type": "text", "required": true, "role": "title"},
+      {"key": "categorie", "label": "Type de partenaire", "type": "select", "options": ["Académique", "Industriel", "Institutionnel", "Autre"], "role": "badge"},
+      {"key": "description", "label": "Résumé (affiché sur les cartes)", "type": "textarea", "required": true, "role": "lead", "max": 400},
+      {"key": "contenu", "label": "Nature du partenariat", "type": "textarea", "section": "Le partenariat"},
+      {"key": "image_url", "label": "Logo", "type": "image", "role": "image"},
+      {"key": "date_debut", "label": "Partenaire depuis", "type": "date", "fact": "Depuis", "icon": "fa-calendar"},
+      {"key": "site_web", "label": "Site web", "type": "url", "cta": "Visiter le site", "icon": "fa-globe"},
+      {"key": "contact_email", "label": "E-mail de contact", "type": "email", "cta": "Contacter", "icon": "fa-envelope"},
+      {"key": "liens", "label": "Autres liens", "type": "links"}
+    ]
+  }
+}

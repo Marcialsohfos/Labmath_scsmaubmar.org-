@@ -5,26 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact - Lab_Math</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+        <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
+            <a class="logo" href="index.html" style="text-decoration:none">
                 <div class="logo-icon">∑</div>
                 <span class="logo-text">Lab_<span class="gradient-text">Math</span></span>
-            </div>
+            </a>
             <ul class="nav-menu">
                 <li><a href="index.html" class="nav-link">Accueil</a></li>
                 <li><a href="about.html" class="nav-link">À propos</a></li>
                 <li><a href="activites.html" class="nav-link">Activités</a></li>
-                <li><a href="realisations.html" class="nav-link">Réalisations</a></li>
+                <li><a href="projets.html" class="nav-link">Projets</a></li>
+                <li><a href="formations.html" class="nav-link">Formations</a></li>
+                <li><a href="partenaires.html" class="nav-link">Partenaires</a></li>
                 <li><a href="annonces.html" class="nav-link">Annonces</a></li>
                 <li><a href="offres.html" class="nav-link">Offres</a></li>
                 <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                <li><a href="membership.html" class="nav-link">Adhérer</a></li>
             </ul>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Ouvrir le menu"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
@@ -142,55 +147,6 @@
         </div>
     </footer>
 
-    <script src="config.js"></script>
-    <script src="script.js"></script>
-<script>
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const btn = this.querySelector('button');
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi...';
-        btn.disabled = true;
-
-        // 1. Récupération des données du formulaire
-        const newMessage = {
-            id: Date.now(),
-            nom: document.getElementById('name').value,
-            email: document.getElementById('email').value,
-            sujet: document.getElementById('subject').value,
-            contenu: document.getElementById('message').value,
-            date: new Date().toISOString(),
-            lu: false,
-            reponse: null
-        };
-
-        // 2. Stockage dans le LocalStorage
-        try {
-            // On récupère les données existantes ou on crée un objet vide
-            const storedData = JSON.parse(localStorage.getItem('labmath_data')) || { messages: [] };
-            
-            // On s'assure que la section messages existe
-            if (!storedData.messages) storedData.messages = [];
-            
-            // Ajout du nouveau message
-            storedData.messages.push(newMessage);
-            
-            // Sauvegarde
-            localStorage.setItem('labmath_data', JSON.stringify(storedData));
-
-            setTimeout(() => {
-                alert('✅ Message envoyé avec succès ! Il est maintenant visible dans le panneau admin.');
-                this.reset();
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer le message';
-                btn.disabled = false;
-            }, 800);
-
-        } catch (error) {
-            console.error("Erreur de stockage:", error);
-            alert("❌ Erreur lors de l'envoi.");
-            btn.disabled = false;
-        }
-    });
-</script>
+    <script src="app.js"></script>
 </body>
 </html>

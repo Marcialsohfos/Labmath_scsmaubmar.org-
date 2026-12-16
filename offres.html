@@ -4,66 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Offres - Lab_Math</title>
+    <meta name="description" content="Emplois, stages, bourses et collaborations.">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
+            <a class="logo" href="index.html" style="text-decoration:none">
                 <div class="logo-icon">∑</div>
                 <span class="logo-text">Lab_<span class="gradient-text">Math</span></span>
-            </div>
+            </a>
             <ul class="nav-menu">
                 <li><a href="index.html" class="nav-link">Accueil</a></li>
                 <li><a href="about.html" class="nav-link">À propos</a></li>
                 <li><a href="activites.html" class="nav-link">Activités</a></li>
-                <li><a href="realisations.html" class="nav-link">Réalisations</a></li>
+                <li><a href="projets.html" class="nav-link">Projets</a></li>
+                <li><a href="formations.html" class="nav-link">Formations</a></li>
+                <li><a href="partenaires.html" class="nav-link">Partenaires</a></li>
                 <li><a href="annonces.html" class="nav-link">Annonces</a></li>
                 <li><a href="offres.html" class="nav-link active">Offres</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="membership.html" class="nav-link">Adhérer</a></li>
             </ul>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Ouvrir le menu"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
-
-    <!-- Hero -->
-    <section class="hero" style="min-height: 40vh;">
-        <div class="hero-content">
-            <span class="hero-badge">
-                <span class="pulse-dot"></span>
-                Carrières
-            </span>
-            <h1 class="hero-title">
-                <span class="gradient-text">Offres</span> d'emploi
-            </h1>
-            <p class="hero-description">
-                Rejoignez notre équipe de chercheurs et d'ingénieurs
-            </p>
-        </div>
-    </section>
-
-    <!-- Filtres -->
-    <section class="section" style="padding-top: 0;">
-        <div class="container">
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <button class="btn btn-outline active-filter" data-filter="all">Toutes</button>
-                <button class="btn btn-outline" data-filter="emploi">Emplois</button>
-                <button class="btn btn-outline" data-filter="stage">Stages</button>
-                <button class="btn btn-outline" data-filter="formation">Formations</button>
+    <main class="lm-page">
+      <div class="lm-wrap">
+        <header class="lm-pagehead">
+            <span class="hero-badge"><span class="pulse-dot"></span> Carrières</span>
+            <h1 class="gradient-text">Offres &amp; opportunités</h1>
+            <p>Emplois, stages, bourses et collaborations.</p>
+        </header>
+        <div class="lm-list" data-collection="offres">
+            <div class="lm-toolbar">
+                <input type="search" placeholder="Rechercher…" aria-label="Rechercher">
+                <div class="lm-chips"></div>
+                <span class="lm-count" aria-live="polite"></span>
             </div>
+            <div class="lm-grid"></div>
+            <div class="lm-more-wrap"><button type="button" class="btn btn-outline lm-more-btn" hidden>Afficher plus</button></div>
         </div>
-    </section>
-
-    <!-- Liste des offres -->
-    <section class="section">
-        <div class="container">
-            <div id="offres-container" class="math-grid"></div>
-        </div>
-    </section>
-
-    <!-- Footer -->
+      </div>
+    </main>
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -72,24 +58,23 @@
                         <div class="logo-icon">∑</div>
                         <span class="logo-text">Lab_<span class="gradient-text">Math</span></span>
                     </div>
-                    <p>Laboratoire de Mathématiques Appliquées<br>Recherche & Innovation</p>
+                    <p>Laboratoire de Mathématiques Appliquées<br>Recherche &amp; Innovation</p>
                 </div>
                 <div class="footer-section">
                     <h4>Liens rapides</h4>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
-                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="projets.html">Projets</a></li>
+                        <li><a href="formations.html">Formations</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Lab_Math. Tous droits réservés.</p>
+                <p>&copy; <span id="currentYear">2026</span> Lab_Math. Tous droits réservés.</p>
             </div>
         </div>
     </footer>
-
-    <script src="config.js"></script>
-    <script src="script.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

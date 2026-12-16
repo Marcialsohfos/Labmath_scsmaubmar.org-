@@ -5,26 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>À propos - Lab_Math</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+        <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
+            <a class="logo" href="index.html" style="text-decoration:none">
                 <div class="logo-icon">∑</div>
                 <span class="logo-text">Lab_<span class="gradient-text">Math</span></span>
-            </div>
+            </a>
             <ul class="nav-menu">
                 <li><a href="index.html" class="nav-link">Accueil</a></li>
                 <li><a href="about.html" class="nav-link active">À propos</a></li>
                 <li><a href="activites.html" class="nav-link">Activités</a></li>
-                <li><a href="realisations.html" class="nav-link">Réalisations</a></li>
+                <li><a href="projets.html" class="nav-link">Projets</a></li>
+                <li><a href="formations.html" class="nav-link">Formations</a></li>
+                <li><a href="partenaires.html" class="nav-link">Partenaires</a></li>
                 <li><a href="annonces.html" class="nav-link">Annonces</a></li>
                 <li><a href="offres.html" class="nav-link">Offres</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="membership.html" class="nav-link">Adhérer</a></li>
             </ul>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Ouvrir le menu"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
@@ -163,8 +168,8 @@
         </div>
     </footer>
 
-    <script src="config.js"></script>
-    <script src="script.js"></script>
+    
+    <script src="app.js"></script>
 </body>
 
 </html>
